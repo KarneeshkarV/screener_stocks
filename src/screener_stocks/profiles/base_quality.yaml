@@ -1,0 +1,37 @@
+name: Base Quality
+description: Shared fundamental constraints for liquid profitable stocks.
+select_fields:
+  - PRICE
+  - VOLUME
+  - MARKET_CAPITALIZATION
+  - RETURN_ON_EQUITY_TTM
+  - EARNINGS_PER_SHARE_BASIC_TTM
+  - RELATIVE_VOLUME
+  - RELATIVE_STRENGTH_INDEX_14
+  - EXPONENTIAL_MOVING_AVERAGE_20
+  - EXPONENTIAL_MOVING_AVERAGE_50
+  - EXPONENTIAL_MOVING_AVERAGE_100
+  - EXPONENTIAL_MOVING_AVERAGE_200
+pre_filters:
+  - field: MARKET_CAPITALIZATION
+    operator: gte
+    value: 1000000000
+  - field: VOLUME
+    operator: gte
+    value: 500000
+  - field: EARNINGS_PER_SHARE_BASIC_TTM
+    operator: gt
+    value: 0
+post_filters:
+  - left: PRICE
+    operator: gt
+    right_field: EXPONENTIAL_MOVING_AVERAGE_20
+  - left: PRICE
+    operator: gt
+    right_field: EXPONENTIAL_MOVING_AVERAGE_50
+  - left: PRICE
+    operator: gt
+    right_field: EXPONENTIAL_MOVING_AVERAGE_100
+  - left: PRICE
+    operator: gt
+    right_field: EXPONENTIAL_MOVING_AVERAGE_200

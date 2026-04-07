@@ -1,0 +1,33 @@
+id: breakout_fundamental
+name: Breakout Fundamental
+description: Technical breakout candidates with fundamental guardrails.
+markets:
+  - us
+  - india
+imports:
+  - base_quality.yaml
+select_fields:
+  - WEEK_HIGH_52
+  - WEEK_LOW_52
+  - AVERAGE_TRUE_RANGE_14
+  - MONTHLY_PERFORMANCE
+  - WEEKLY_PERFORMANCE
+pre_filters:
+  - field: MONTHLY_PERFORMANCE
+    operator: gt
+    value: 0
+score:
+  - field: WEEKLY_PERFORMANCE
+    weight: 0.35
+    higher_is_better: true
+  - field: MONTHLY_PERFORMANCE
+    weight: 0.3
+    higher_is_better: true
+  - field: AVERAGE_TRUE_RANGE_14
+    weight: 0.15
+    higher_is_better: true
+  - field: RETURN_ON_EQUITY_TTM
+    weight: 0.2
+    higher_is_better: true
+sort_descending: true
+limit: 30

@@ -1,0 +1,31 @@
+id: value_quality
+name: Value Quality
+description: Profitable companies with better quality and lower valuation.
+markets:
+  - us
+  - india
+imports:
+  - base_quality.yaml
+select_fields:
+  - PRICE_EARNINGS_CURRENT
+  - PRICE_TO_BOOK_MRQ
+  - DIVIDENDS_YIELD_FY
+pre_filters:
+  - field: PRICE_EARNINGS_CURRENT
+    operator: between
+    values: [1, 30]
+  - field: RETURN_ON_EQUITY_TTM
+    operator: gte
+    value: 10
+score:
+  - field: RETURN_ON_EQUITY_TTM
+    weight: 0.4
+    higher_is_better: true
+  - field: PRICE_EARNINGS_CURRENT
+    weight: 0.35
+    higher_is_better: false
+  - field: PRICE_TO_BOOK_MRQ
+    weight: 0.25
+    higher_is_better: false
+sort_descending: true
+limit: 30

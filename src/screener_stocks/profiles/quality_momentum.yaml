@@ -1,0 +1,41 @@
+id: quality_momentum
+name: Quality Momentum
+description: Liquid names with decent quality and positive momentum.
+markets:
+  - us
+  - india
+imports:
+  - base_quality.yaml
+select_fields:
+  - MONTHLY_PERFORMANCE
+  - MONTH_PERFORMANCE_3
+  - MONTH_PERFORMANCE_6
+pre_filters:
+  - field: RELATIVE_STRENGTH_INDEX_14
+    operator: between
+    values: [45, 75]
+post_filters:
+  - left: MONTH_PERFORMANCE_3
+    operator: gt
+    right: 0
+score:
+  - field: RETURN_ON_EQUITY_TTM
+    weight: 0.25
+    higher_is_better: true
+  - field: MONTH_PERFORMANCE_3
+    weight: 0.35
+    higher_is_better: true
+  - field: RELATIVE_STRENGTH_INDEX_14
+    weight: 0.2
+    higher_is_better: true
+  - field: RELATIVE_VOLUME
+    weight: 0.2
+    higher_is_better: true
+sort_descending: true
+limit: 30
+enrichment:
+  provider: openscreener
+  shortlist_limit: 10
+  sections:
+    - summary
+    - ratios
